@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bizim Hikâyemiz ❤️</title>
+
+<style>
+html, body{
+  margin:0;
+  padding:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.hidden{display:none;}
+
+#lock{
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+input, button{
+  padding: 12px 20px;
+  border-radius: 20px;
+  border: none;
+  font-size: 1rem;
+  margin-top: 10px;
+  width: 80%;
+  max-width: 300px;
+  box-sizing: border-box;
+}
+
+button{
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+
+section{
+  background: white;
+  margin: 20px;
+  padding: 25px;
+  border-radius: 20px;
+  box-sizing: border-box;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.balloon{
+  position: fixed;
+  bottom: -60px;
+  font-size: 24px;
+  animation: floatUp linear infinite;
+  cursor: pointer;
+  user-select: none;
+}
+
+@keyframes floatUp{
+  from{transform: translateY(0); opacity:1;}
+  to{transform: translateY(-120vh); opacity:0;}
+}
+
+.heartBurst{
+  position: absolute;
+  font-size: 24px;
+  animation: burst 1s forwards;
+}
+
+@keyframes burst{
+  from{transform: scale(0); opacity:1;}
+  to{transform: scale(3); opacity:0;}
+}
+
+.rain{
+  position: fixed;
+  top: -20px;
+  font-size: 18px;
+  animation: rain linear infinite;
+  user-select: none;
+}
+
+@keyframes rain{
+  to{transform: translateY(120vh); opacity:0;}
+}
+
+/* Mektup arka plan efekti */
+#letterOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+  z-index: 5000;
+}
+
+/* Mektup stili */
+#letter {
+  display: none;
+  position: relative;
+  z-index: 5100;
+  text-align: left;
+  line-height: 1.7;
+  font-size: 18px;
+  max-width: 90%;
+  margin: 20px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 15px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: 70vh;
+  box-sizing: border-box;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+#letter.show {
+  transform: scale(1.05);
+}
+
+/* Başlık ve paragraf mobil uyum */
+h1{
+  font-size: 1.8rem;
+  margin: 20px;
+}
+
+p{
+  font-size: 1rem;
+  margin: 15px;
+}
+
+@media (max-width: 480px){
+  h1{
+    font-size: 1.5rem;
+  }
+  p{
+    font-size: 0.95rem;
+  }
+  input, button{
+    font-size: 0.95rem;
+  }
+  #letter{
+    font-size: 16px;
+    padding: 15px;
+    max-height: 65vh;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 SİTE ŞİFRE -->
+<div id="lock">
+  <h2>Bu site sadece bize özel 💖</h2>
+  <input type="password" id="sitePass" placeholder="Şifre">
+  <button onclick="openSite()">Giriş</button>
+  <p id="err" style="color:white;display:none;">Şifre yanlış 💔</p>
+</div>
+
+<h1>Sadık Buğra & Nehir Naz ❤️</h1>
+
+<p>
+Bazı insanlar hayata sessizce girer ama her şeyi değiştirir. ✨<br>
+Sen benim için tam olarak busun. 🤍<br>
+Yanında olduğumda kalbim sakin, içim tamam. 💫<br>
+Dünlerim anlam kazandı, bugünlerim seninle güzel ve yarınlarımı seninle düşünmek bana umut veriyor. 🌿
+</p>
+
+<section>
+<h2>💌 Sana Özel Mektup</h2>
+
+<div id="letterLock">
+<input type="password" id="letterPass" placeholder="Mektup şifresi">
+<button onclick="openLetter()">Mektubu Aç</button>
+</div>
+
+<div id="letterOverlay"></div>
+
+<div id="letter">
+<p>
+Sevgilim,<br><br>
+Bu kutunun içinde bir elbise var…<br>
+Ama aslında içinde çok daha fazlası saklı.<br><br>
+Çocukken en çok sevdiğin, belki güvende hissettiğin,
+belki mutlu olduğun, belki hiç büyümek istemediğin bir an var burada.
+Ben o anı sana geri vermek istedim.<br><br>
+Hayat seni büyüttü, güçlendirdi, değiştirdi…
+Ama ben sende hâlâ o saf gülüşü, o temiz kalbi görüyorum.
+İşte bu yüzden bu hediyeyi seçtim.
+Çünkü seni olduğun her hâlinle seviyorum.<br><br>
+Geçmişini seviyorum, bugünü seviyorum
+ve en çok da henüz yaşamadığımız yarınları…<br><br>
+Bu elbise sadece bir kumaş değil.
+Bu, seni ne kadar dikkatle sevdiğimin küçük bir kanıtı.<br><br>
+İyi ki varsın.
+İyi ki benimlesin.
+Ve iyi ki bu hikâyenin içindeyiz.<br><br>
+Yeni yılımız, yeni anılarımız ve bitmeyen gülüşlerin olsun.<br>
+Seni çok seviyorum.
+</p>
+</div>
+</section>
+
+<script>
+function openSite(){
+  const pass = document.getElementById("sitePass").value;
+  if(pass==="071125"){
+    document.getElementById("lock").style.display="none";
+    heartRain();
+    balloons();
+  } else{
+    document.getElementById("err").style.display="block";
+  }
+}
+
+function openLetter(){
+  const letter = document.getElementById("letter");
+  const letterLock = document.getElementById("letterLock");
+  const overlay = document.getElementById("letterOverlay");
+  const pass = document.getElementById("letterPass").value;
+
+  if(pass === "benimyolumsasanadoğru"){
+    letterLock.style.display = "none";
+    overlay.style.display = "block";
+    letter.style.display = "block";
+    letter.classList.add("show");
+  } else{
+    alert("Mektup şifresi yanlış 💔");
+  }
+}
+
+function heartRain(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="rain";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },300);
+}
+
+function balloons(){
+  for(let i=0;i<20;i++){
+    const b=document.createElement("div");
+    b.className="balloon";
+    b.innerHTML="🎈❤️";
+    b.style.left=Math.random()*100+"%";
+    b.style.animationDuration=(6+Math.random()*5)+"s";
+    b.onclick=()=>{
+      const hb=document.createElement("div");
+      hb.className="heartBurst";
+      hb.innerHTML="❤️";
+      hb.style.left=b.style.left;
+      hb.style.top=b.getBoundingClientRect().top+"px";
+      document.body.appendChild(hb);
+      setTimeout(()=>hb.remove(),1000);
+      b.remove();
+    };
+    document.body.appendChild(b);
+  }
+}
+</script>
+
+</body>
+</html>
